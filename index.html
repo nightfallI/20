@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Happy Birthday!</title>
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="game-screen">
+        <div class="ui-layer" id="ui-layer" style="display: none;">
+            <div class="score-board">Skor: <span id="score">0</span> / 15</div>
+        </div>
+        
+        <canvas id="gameCanvas" style="display: none;"></canvas>
+
+        <div id="start-overlay">
+            <iframe style="border-radius:12px; margin-bottom: 15px;" src="https://open.spotify.com/embed/track/2rGGLCSkv9ISfH64KSYFBj?si=6d8fdd5f566e4723" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            
+            <h1>Misi Kecil-Kecilan</h1>
+            <p style="margin-bottom: 20px;">Tangkap 15 item yang kamu suka untuk mendapatkan doorprize!</p>
+            <button id="start-btn" onclick="startGame()">Mulai Main</button>
+        </div>
+    </div>
+
+    <div id="gift-screen" class="hidden">
+        <h2>Cihuy Misi Berhasil!</h2>
+        <p>Klik kado di bawah ini:</p>
+        <img src="img/gift.png" alt="Kado Tertutup" id="gift-box" onclick="openGift()">
+    </div>
+
+    <div id="items-reveal-screen" class="hidden center-content">
+        <h2>Inilah doorprizenya akwkkkwa</h2>
+        <p>(Klik gambar amplop untuk membaca supersemar)</p>
+        
+        <div class="floating-items-container">
+            <img src="img/lily.png" alt="Lilies!" class="pop-item" style="--order: 1">
+            <img src="img/plush.png" alt="Cute Kitty!" class="pop-item" style="--order: 2">
+            <img src="img/book.png" alt="Books!" class="pop-item" style="--order: 3">
+            
+            <img src="img/letter.png" alt="Best Wishes :]" class="pop-item special-letter" style="--order: 4" onclick="readLetter()">
+        </div>
+    </div>
+
+    <div id="final-letter-screen" class="hidden center-content">
+        <h1>Happy Birthday! :]</h1>
+        <div class="letter-container pop-up-animation">
+            <div class="letter">
+                <h3>Hi bel,</h3>
+                <p>So... it's your day today. I don't even know where to start. but I just wanna say happy birthday.</p>
+                
+                <p>I hope all your days always treats you kindly, I hope you get at least a little bit of the happiness you deserve (which is actually a lot lol). You mean a lot to me, ini udah sering aku bilang sih wkwk. You’re one of those people I’m really glad I met, and somehow you just became important without me even realizing it.</p>
+                
+                <p>I hope this year is softer for you. I hope things start making sense, little by little. I hope the things you’ve been wishing for, find their way to you. And even if things get messy sometimes, I hope you never forget that you’re doing better than you think.</p>
+                
+                <p>Also, please don’t be too hard on yourself, okay? You’ve come this far, and that already says a lot about how strong you are. Thank you for being you. For staying, for trying, and for being someone I can always count on in my own way.</p>
+                
+                <p>I don’t know what the future looks like for us, but I do know that I’ll always wish you the best, no matter what. Enjoy all your days, eat something nice, and please smile a lot (you kinda owe me that).</p>
+                
+                <p>Happy birthday, once again..</p>
+                
+                <p>Semoga kamu selalu dikelilingi hal baik yang ada di dunia ini.</p>
+                
+                <p class="signature">- Ven a.k.a Dery lol</p>
+            </div>
+            <button onclick="closeLetter()" style="margin-top: 20px; font-size: 14px; padding: 10px 20px;">Tutup Surat</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
