@@ -1,4 +1,3 @@
-/* Reset dasar biar rapi di semua browser */
 * {
     margin: 0;
     padding: 0;
@@ -7,9 +6,9 @@
 
 body {
     font-family: 'Poppins', sans-serif;
-    background-color: #fce4ec; /* Warna pink lembut */
+    background-color: #fce4ec; 
     text-align: center;
-    overflow: hidden; /* Biar ga ada scroll saat main game */
+    overflow: hidden; 
     height: 100vh;
     width: 100vw;
     display: flex;
@@ -17,7 +16,6 @@ body {
     align-items: center;
 }
 
-/* --- BAGIAN 1: GAME SCREEN --- */
 #game-screen {
     position: relative;
     width: 100%;
@@ -25,18 +23,16 @@ body {
 }
 
 canvas {
-    background-color: #ffffff; /* Warna background area main */
-    border: 5px solid #ff4081; /* Garis tepi pink tua */
+    background-color: #ffffff; 
+    border: 5px solid #ff4081; 
     border-radius: 10px;
     box-shadow: 0 10px 20px rgba(0,0,0,0.2);
     display: block;
     margin: 20px auto;
-    /* Ukuran canvas nanti diatur JS, tapi ini fallback */
     max-width: 95%; 
     max-height: 80vh; 
 }
 
-/* Tampilan Skor */
 .ui-layer {
     position: absolute;
     top: 20px;
@@ -47,7 +43,6 @@ canvas {
     z-index: 10;
 }
 
-/* Tombol Mulai */
 #start-overlay {
     position: absolute;
     top: 50%;
@@ -77,8 +72,6 @@ button:hover {
     background-color: #f50057;
 }
 
-/* --- BAGIAN 2 & 3: HADIAH & SURAT --- */
-/* Class sakti untuk menyembunyikan elemen */
 .hidden {
     display: none !important;
 }
@@ -93,14 +86,12 @@ button:hover {
     animation: popUp 0.5s ease-out;
 }
 
-/* Animasi Kado Goyang */
 #gift-box {
     width: 200px;
     cursor: pointer;
     animation: wiggle 2s infinite;
 }
 
-/* Surat */
 .letter-container {
     background: #fff9c4; 
     padding: 30px; 
@@ -110,12 +101,10 @@ button:hover {
     border: 1px dashed #aaa; 
     width: 100%; 
     
-    /* INI KUNCI BIAR BISA DI-SCROLL */
-    max-height: 70vh; /* Membatasi tinggi kotak kuning biar nggak kelewatan layar */
-    overflow-y: auto; /* Memunculkan scrollbar otomatis kalau teksnya kepanjangan */
+    max-height: 70vh;
+    overflow-y: auto; 
 }
 
-/* --- ANIMASI --- */
 @keyframes wiggle {
     0%, 100% { transform: rotate(-3deg); }
     50% { transform: rotate(3deg); }
@@ -126,9 +115,6 @@ button:hover {
     to { transform: scale(1); opacity: 1; }
 }
 
-/* --- STYLE BARU UNTUK ITEM MELAYANG & SURAT --- */
-
-/* Class bantuan untuk memusatkan konten */
 .center-content {
     display: flex;
     flex-direction: column;
@@ -136,12 +122,10 @@ button:hover {
     justify-content: center;
     width: 95%;
     max-width: 700px;
-    /* Latar belakang transparan biar item kelihatan melayang */
     background: transparent !important; 
     box-shadow: none !important;
 }
 
-/* Wadah item melayang */
 .floating-items-container {
     display: flex;
     flex-wrap: wrap;
@@ -150,7 +134,6 @@ button:hover {
     margin-top: 30px;
 }
 
-/* Style untuk masing-masing item yang muncul */
 .pop-item {
     width: 120px;
     height: 120px;
@@ -158,16 +141,12 @@ button:hover {
     border-radius: 15px;
     border: 4px solid #ffffff;
     box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    /* Awalnya kecil dan transparan */
     opacity: 0;
     transform: scale(0.5) translateY(50px);
-    /* Animasi dijalankan saat class ini muncul */
     animation: popInAction 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    /* Penundaan (delay) berdasarkan urutan biar munculnya satu-satu */
     animation-delay: calc(var(--order) * 0.2s);
 }
 
-/* Item surat spesial ditekankan sedikit */
 .special-letter {
     border-color: #ff4081;
     cursor: pointer;
@@ -175,10 +154,9 @@ button:hover {
 }
 
 .special-letter:hover {
-    transform: scale(1.1) !important; /* Paksa membesar saat di-hover */
+    transform: scale(1.1) !important; 
 }
 
-/* Animasi Pop In (Muncul Mental) */
 @keyframes popInAction {
     to {
         opacity: 1;
@@ -186,13 +164,12 @@ button:hover {
     }
 }
 
-/* Style tambahan untuk surat akhir biar munculnya enak */
 .pop-up-animation {
     animation: popUp 0.5s ease-out;
 }
 
 #final-letter-screen {
-    background: rgba(255, 255, 255, 0.95) !important; /* Latar putih agak transparan */
+    background: rgba(255, 255, 255, 0.95) !important; 
     border-radius: 20px;
     padding: 30px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
